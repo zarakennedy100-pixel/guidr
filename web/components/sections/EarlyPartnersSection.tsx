@@ -1,7 +1,9 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
+import { CursorAwareSurface } from "@/components/CursorAwareSurface";
 import { Reveal } from "@/components/Reveal";
+import { ScrollDepth } from "@/components/ScrollDepth";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 const earlyPartnerCards = [
@@ -17,7 +19,8 @@ function EarlyPartnerCard({
   cardIndex: number;
 }) {
   return (
-    <article className="w-[min(34rem,calc(100vw-3rem))] shrink-0 rounded-3xl border border-mist/20 bg-paper p-6 text-ink sm:p-8 lg:w-[min(42rem,calc(50vw-4rem))] lg:p-10">
+    <CursorAwareSurface className="w-[min(34rem,calc(100vw-3rem))] shrink-0 rounded-3xl border border-mist/20 bg-paper p-6 text-ink sm:p-8 lg:w-[min(42rem,calc(50vw-4rem))] lg:p-10">
+      <article>
       <blockquote className="text-[clamp(1.35rem,2.4vw,2.2rem)] leading-[1.25] font-medium tracking-[-0.025em] text-pretty">
         {cardText}
       </blockquote>
@@ -29,7 +32,8 @@ function EarlyPartnerCard({
           Become a design partner →
         </a>
       )}
-    </article>
+      </article>
+    </CursorAwareSurface>
   );
 }
 
@@ -42,12 +46,14 @@ export function EarlyPartnersSection() {
       className="overflow-hidden bg-ink px-6 py-24 text-paper sm:px-10 sm:py-32 lg:py-40"
     >
       <div className="mx-auto max-w-[1400px]">
-        <Reveal>
+        <ScrollDepth>
+          <Reveal>
           <SectionEyebrow label="Early partners" tone="onInk" />
           <h2 className="mt-8 max-w-4xl text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-paper">
             Built with teams in the middle of real rollouts.
           </h2>
-        </Reveal>
+          </Reveal>
+        </ScrollDepth>
       </div>
 
       <div className="partner-marquee mt-16 overflow-hidden sm:mt-20">
@@ -70,11 +76,16 @@ export function EarlyPartnersSection() {
                 className="flex shrink-0 gap-6 pr-6"
               >
                 {earlyPartnerCards.map((cardText, cardIndex) => (
-                  <EarlyPartnerCard
+                  <ScrollDepth
                     key={`${trackIndex}-${cardText}`}
-                    cardText={cardText}
-                    cardIndex={cardIndex}
-                  />
+                    distance={12}
+                    className="shrink-0"
+                  >
+                    <EarlyPartnerCard
+                      cardText={cardText}
+                      cardIndex={cardIndex}
+                    />
+                  </ScrollDepth>
                 ))}
               </div>
             ))}

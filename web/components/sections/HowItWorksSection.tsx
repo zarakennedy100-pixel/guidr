@@ -9,6 +9,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { GuidancePanel } from "@/components/GuidancePanel";
 import { Reveal } from "@/components/Reveal";
+import { ScrollDepth } from "@/components/ScrollDepth";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 type GuidanceStep = {
@@ -140,18 +141,22 @@ export function HowItWorksSection() {
               <span className="font-mono text-sm tracking-[0.2em] text-slate/60 lg:hidden">
                 {guidanceStep.number}
               </span>
-              <div className="min-w-0">
-                <h3 className="text-[clamp(1.9rem,5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance text-ink">
-                  {guidanceStep.title}
-                </h3>
-                <p className="mt-6 max-w-xl text-base leading-[1.65] text-pretty text-slate sm:mt-8 lg:mt-10 lg:text-lg">
-                  {guidanceStep.description}
-                </p>
-              </div>
-              <GuidancePanel
-                stepNumber={guidanceStep.number}
-                className="min-h-52 p-4 sm:min-h-56 sm:p-5 lg:min-h-64 lg:p-5 xl:min-h-72 xl:p-7"
-              />
+              <ScrollDepth className="min-w-0">
+                <div>
+                  <h3 className="text-[clamp(1.9rem,5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance text-ink">
+                    {guidanceStep.title}
+                  </h3>
+                  <p className="mt-6 max-w-xl text-base leading-[1.65] text-pretty text-slate sm:mt-8 lg:mt-10 lg:text-lg">
+                    {guidanceStep.description}
+                  </p>
+                </div>
+              </ScrollDepth>
+              <ScrollDepth distance={12} className="min-w-0">
+                <GuidancePanel
+                  stepNumber={guidanceStep.number}
+                  className="min-h-52 p-4 sm:min-h-56 sm:p-5 lg:min-h-64 lg:p-5 xl:min-h-72 xl:p-7"
+                />
+              </ScrollDepth>
             </motion.li>
           ))}
           </ol>

@@ -3,6 +3,7 @@
 import { useMutation } from "convex/react";
 import { useState, type FormEvent } from "react";
 import { api } from "@/convex/_generated/api";
+import { CursorAwareSurface } from "@/components/CursorAwareSurface";
 import { MagneticCta } from "@/components/MagneticCta";
 
 const isConvexConfigured = Boolean(process.env.NEXT_PUBLIC_CONVEX_URL);
@@ -78,7 +79,8 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
           <span className="font-mono text-[0.65rem] tracking-[0.2em] text-mist/50 uppercase">
             Work email
           </span>
-          <span className="relative mt-3 block">
+          <CursorAwareSurface className="mt-3">
+            <span className="relative block">
             <input
               type="email"
               required
@@ -89,13 +91,15 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
               className="w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-mist/30 sm:text-xl"
             />
             <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-500 group-focus-within:scale-x-100" />
-          </span>
+            </span>
+          </CursorAwareSurface>
         </label>
         <label className="group flex-1">
           <span className="font-mono text-[0.65rem] tracking-[0.2em] text-mist/50 uppercase">
             Company
           </span>
-          <span className="relative mt-3 block">
+          <CursorAwareSurface className="mt-3">
+            <span className="relative block">
             <input
               type="text"
               required
@@ -106,7 +110,8 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
               className="w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-mist/30 sm:text-xl"
             />
             <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-500 group-focus-within:scale-x-100" />
-          </span>
+            </span>
+          </CursorAwareSurface>
         </label>
       </div>
 
