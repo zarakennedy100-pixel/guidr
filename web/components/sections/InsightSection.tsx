@@ -4,7 +4,7 @@ import { WordRevealText } from "@/components/WordRevealText";
 
 export function InsightSection() {
   return (
-    <section className="bg-paper px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
+    <section className="bg-paper px-6 py-24 pb-20 sm:px-10 sm:py-32 sm:pb-24 lg:pt-40 lg:pb-20">
       <div className="mx-auto max-w-[46rem]">
         <Reveal>
           <SectionEyebrow label="The insight" />

@@ -70,6 +70,9 @@ export function WaitlistSection() {
           delayInMilliseconds={100}
           className="rounded-3xl border border-signal/35 bg-signal/5 p-5 sm:p-10"
         >
+          <p className="font-mono text-[0.65rem] tracking-[0.2em] text-signal uppercase">
+            Waitlist access
+          </p>
           <WaitlistForm />
         </Reveal>
       </div>
