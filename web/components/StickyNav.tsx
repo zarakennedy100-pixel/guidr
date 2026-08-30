@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 
 export function StickyNav() {
   const [hasScrolledPastHeroTop, setHasScrolledPastHeroTop] = useState(false);
+  const [isOverDarkSurface, setIsOverDarkSurface] = useState(false);
 
   useEffect(() => {
     function handleWindowScroll() {
@@ -13,18 +15,45 @@ export function StickyNav() {
 
     handleWindowScroll();
     window.addEventListener("scroll", handleWindowScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleWindowScroll);
+
+    const darkSurfaceObserver = new IntersectionObserver(
+      (observerEntries) => {
+        const darkSurfaceIsUnderNavigation = observerEntries.some(
+          (observerEntry) => observerEntry.isIntersecting,
+        );
+        setIsOverDarkSurface(darkSurfaceIsUnderNavigation);
+      },
+      { rootMargin: "-1px 0px -85% 0px", threshold: 0 },
+    );
+    const darkSurfaceSections = document.querySelectorAll(
+      '[data-surface="ink"]',
+    );
+    darkSurfaceSections.forEach((darkSurfaceSection) =>
+      darkSurfaceObserver.observe(darkSurfaceSection),
+    );
+
+    return () => {
+      window.removeEventListener("scroll", handleWindowScroll);
+      darkSurfaceObserver.disconnect();
+    };
   }, []);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        hasScrolledPastHeroTop
-          ? "border-b border-mist bg-paper/80 backdrop-blur-xl"
-          : "border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-500 ${
+        isOverDarkSurface
+          ? "border-mist/15 bg-ink/70 text-paper backdrop-blur-xl"
+          : hasScrolledPastHeroTop
+            ? "border-mist bg-paper/80 text-ink backdrop-blur-xl"
+            : "border-transparent text-ink"
       }`}
     >
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 sm:px-10 sm:py-6">
+      <ScrollProgressBar />
+      <nav
+        className={`mx-auto flex max-w-[1400px] items-center justify-between px-6 transition-[padding] duration-500 sm:px-10 ${
+          hasScrolledPastHeroTop ? "py-3 sm:py-4" : "py-5 sm:py-6"
+        }`}
+      >
         <a
           href="#top"
           className="flex cursor-pointer items-center gap-2.5"
@@ -36,16 +65,20 @@ export function StickyNav() {
             width={467}
             height={465}
             priority
-            className="h-6 w-6 sm:h-7 sm:w-7"
+            className={`transition-[height,width] duration-500 ${
+              hasScrolledPastHeroTop ? "h-5 w-5 sm:h-6 sm:w-6" : "h-6 w-6 sm:h-7 sm:w-7"
+            }`}
           />
-          <span className="text-lg font-semibold tracking-[-0.02em] text-ink sm:text-xl">
+          <span className="text-lg font-semibold tracking-[-0.02em] text-current sm:text-xl">
             Guidr
           </span>
         </a>
 
         <a
           href="#waitlist"
-          className="cursor-pointer rounded-full bg-ink px-5 py-2.5 text-xs font-medium tracking-wide text-paper transition-opacity duration-300 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal sm:px-6 sm:text-sm"
+          className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium tracking-wide transition-[background-color,color,opacity] duration-300 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal sm:px-6 sm:text-sm ${
+            isOverDarkSurface ? "bg-signal text-ink" : "bg-ink text-paper"
+          }`}
         >
           Join the waitlist
         </a>

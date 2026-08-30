@@ -3,6 +3,7 @@
 import { useMutation } from "convex/react";
 import { useState, type FormEvent } from "react";
 import { api } from "@/convex/_generated/api";
+import { MagneticCta } from "@/components/MagneticCta";
 
 const isConvexConfigured = Boolean(process.env.NEXT_PUBLIC_CONVEX_URL);
 
@@ -73,43 +74,52 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
       noValidate
     >
       <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
-        <label className="flex-1">
+        <label className="group flex-1">
           <span className="font-mono text-[0.65rem] tracking-[0.2em] text-mist/50 uppercase">
             Work email
           </span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(changeEvent) => setEmail(changeEvent.target.value)}
-            placeholder="you@company.com"
-            autoComplete="email"
-            className="mt-3 w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-mist/30 focus:border-signal sm:text-xl"
-          />
+          <span className="relative mt-3 block">
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(changeEvent) => setEmail(changeEvent.target.value)}
+              placeholder="you@company.com"
+              autoComplete="email"
+              className="w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-mist/30 sm:text-xl"
+            />
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-500 group-focus-within:scale-x-100" />
+          </span>
         </label>
-        <label className="flex-1">
+        <label className="group flex-1">
           <span className="font-mono text-[0.65rem] tracking-[0.2em] text-mist/50 uppercase">
             Company
           </span>
-          <input
-            type="text"
-            required
-            value={company}
-            onChange={(changeEvent) => setCompany(changeEvent.target.value)}
-            placeholder="Acme Inc."
-            autoComplete="organization"
-            className="mt-3 w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-mist/30 focus:border-signal sm:text-xl"
-          />
+          <span className="relative mt-3 block">
+            <input
+              type="text"
+              required
+              value={company}
+              onChange={(changeEvent) => setCompany(changeEvent.target.value)}
+              placeholder="Acme Inc."
+              autoComplete="organization"
+              className="w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-mist/30 sm:text-xl"
+            />
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-500 group-focus-within:scale-x-100" />
+          </span>
         </label>
       </div>
 
-      <button
-        type="submit"
-        disabled={submissionState === "submitting"}
-        className="mt-10 cursor-pointer rounded-full bg-signal px-9 py-4 text-sm font-semibold tracking-wide text-ink transition-opacity duration-300 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal disabled:cursor-wait disabled:opacity-60 sm:text-base"
-      >
-        {submissionState === "submitting" ? "Joining…" : "Join the waitlist"}
-      </button>
+      <div className="mt-10">
+        <MagneticCta
+          as="button"
+          type="submit"
+          disabled={submissionState === "submitting"}
+          showArrow={false}
+        >
+          {submissionState === "submitting" ? "Joining…" : "Join the waitlist"}
+        </MagneticCta>
+      </div>
 
       {submissionState === "error" && (
         <p role="alert" className="mt-6 text-sm text-mist/70">

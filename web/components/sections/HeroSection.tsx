@@ -1,29 +1,78 @@
+"use client";
+
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { AuroraBackdrop } from "@/components/AuroraBackdrop";
+import { MagneticCta } from "@/components/MagneticCta";
+
 export function HeroSection() {
+  const heroSectionReference = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroSectionReference,
+    offset: ["start start", "end start"],
+  });
+  const heroContentVerticalOffset = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0, -80],
+  );
+  const heroContentOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.45]);
+
   return (
     <section
+      ref={heroSectionReference}
       id="top"
-      className="flex min-h-[100svh] flex-col items-center justify-center px-6 pt-28 pb-24 text-center sm:px-10"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-28 pb-24 text-center sm:px-10"
     >
-      <div className="hero-settle mx-auto max-w-[1100px]">
-        <h1 className="text-[clamp(2.75rem,10.5vw,9rem)] leading-[0.94] font-semibold tracking-[-0.045em] text-balance text-ink">
-          Guidance, not documentation
-          <span className="text-signal">.</span>
+      <AuroraBackdrop />
+
+      <motion.div
+        className="mx-auto max-w-[1100px]"
+        style={
+          reducedMotion
+            ? undefined
+            : { y: heroContentVerticalOffset, opacity: heroContentOpacity }
+        }
+      >
+        <p className="fade-rise font-mono text-[0.65rem] tracking-[0.2em] text-slate uppercase [animation-delay:120ms]">
+          Guidr · desktop voice guide
+        </p>
+
+        <h1 className="mt-7 text-[clamp(2.75rem,10.5vw,9rem)] leading-[0.94] font-semibold tracking-[-0.045em] text-balance text-ink">
+          <span className="line-mask">
+            <span style={{ animationDelay: "0ms" }}>Guidance,</span>
+          </span>
+          <span className="line-mask">
+            <span style={{ animationDelay: "90ms" }}>not</span>
+          </span>
+          <span className="line-mask">
+            <span style={{ animationDelay: "180ms" }}>
+              documentation<span className="text-signal">.</span>
+            </span>
+          </span>
         </h1>
 
-        <p className="mx-auto mt-10 max-w-2xl text-lg leading-[1.6] text-pretty text-slate sm:mt-12 sm:text-xl md:text-2xl">
+        <p className="fade-rise mx-auto mt-10 max-w-2xl text-lg leading-[1.6] text-pretty text-slate sm:mt-12 sm:text-xl md:text-2xl [animation-delay:600ms]">
           Guidr is a desktop voice guide, tasked by your company, that teaches
           your people how to use your tech stack — inside the real software,
           click by click, in their own time.
         </p>
 
-        <div className="mt-14 sm:mt-16">
-          <a
+        <div className="fade-rise mt-14 sm:mt-16 [animation-delay:760ms]">
+          <MagneticCta
             href="#waitlist"
-            className="inline-block cursor-pointer rounded-full bg-signal px-9 py-4 text-sm font-semibold tracking-wide text-ink transition-opacity duration-300 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:px-10 sm:py-5 sm:text-base"
           >
             See it on your stack
-          </a>
+          </MagneticCta>
         </div>
+      </motion.div>
+
+      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 sm:bottom-10">
+        <span className="font-mono text-[0.6rem] tracking-[0.2em] text-slate uppercase">
+          Scroll
+        </span>
+        <span className="scroll-cue relative block h-12 w-px overflow-hidden bg-mist" />
       </div>
     </section>
   );
