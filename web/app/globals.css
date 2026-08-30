@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* Guidr brand tokens - see public/brand/brand-tokens.md. Do not introduce new colors. */
+:root {
+  --ink: #091d3b;
+  --signal: #01c5b7;
+  --paper: #f3f6fa;
+  --mist: #e1e7f0;
+  --slate: #4b5d7a;
+  --void: color-mix(in srgb, var(--ink) 82%, black);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-signal: var(--signal);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-slate: var(--slate);
+  --color-void: var(--void);
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--void);
+}
+
+body {
+  background-color: var(--void);
+  color: var(--paper);
+  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--signal);
+  color: var(--ink);
+}
+
+/* Scroll-triggered reveal. Content starts slightly low and transparent, then
+   settles once the Reveal component observes it entering the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  filter: blur(6px);
+  will-change: opacity, transform, filter;
+}
+
+.reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Hero display type rises out of a mask, one line at a time. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.line-mask > span {
+  display: block;
+  transform: translateY(110%);
+  animation: line-rise 1250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-rise {
+  animation: fade-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Slow drifting colour field behind the hero - the only place brand colour is
+   allowed to bloom rather than accent. */
+@keyframes aurora-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.15);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%,
+  100% {
+    transform: translate3d(6%, 4%, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.95);
+  }
+}
+
+.aurora-a {
+  animation: aurora-drift-a 26s ease-in-out infinite;
+}
+
+.aurora-b {
+  animation: aurora-drift-b 34s ease-in-out infinite;
+}
+
+/* Fine grain keeps the large flat fields from looking like empty gradients. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hairline-draw {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-revealed="true"] .hairline-draw {
+  transform: scaleX(1);
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, transparent, var(--signal));
+  animation: scroll-cue 2200ms cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 2400ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes partner-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.partner-marquee-track {
+  animation: partner-marquee 36s linear infinite;
+}
+
+.partner-marquee:hover .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+.dark-prose {
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .line-mask > span,
+  .fade-rise,
+  .aurora-a,
+  .aurora-b,
+  .scroll-cue::after,
+  .pulse-ring,
+  .partner-marquee-track {
+    animation: none;
+  }
+
+  .line-mask > span {
+    transform: none;
+  }
+
+  .hairline-draw {
+    transform: none;
+    transition: none;
+  }
+}
