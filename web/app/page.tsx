@@ -1,8 +1,11 @@
+import { Footer } from "@/components/Footer";
 import { StickyNav } from "@/components/StickyNav";
+import { EarlyPartnersSection } from "@/components/sections/EarlyPartnersSection";
+import { EnterpriseUseCasesSection } from "@/components/sections/EnterpriseUseCasesSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
-import { InsightSection } from "@/components/sections/InsightSection";
 import { ProblemSection } from "@/components/sections/ProblemSection";
+import { WhatGuidrIsSection } from "@/components/sections/WhatGuidrIsSection";
 import { WaitlistSection } from "@/components/sections/WaitlistSection";
 
 export default function LandingPage() {
@@ -12,10 +15,13 @@ export default function LandingPage() {
       <main>
         <HeroSection />
         <ProblemSection />
-        <InsightSection />
+        <WhatGuidrIsSection />
+        <EnterpriseUseCasesSection />
         <HowItWorksSection />
+        <EarlyPartnersSection />
         <WaitlistSection />
       </main>
+      <Footer />
     </>
   );
 }

@@ -177,6 +177,20 @@ body {
   animation: pulse-ring 2400ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+@keyframes partner-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.partner-marquee-track {
+  animation: partner-marquee 36s linear infinite;
+}
+
+.partner-marquee:hover .partner-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -194,7 +208,8 @@ body {
   .aurora-a,
   .aurora-b,
   .scroll-cue::after,
-  .pulse-ring {
+  .pulse-ring,
+  .partner-marquee-track {
     animation: none;
   }
 

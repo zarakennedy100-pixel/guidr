@@ -33,35 +33,34 @@ export function HeroSection() {
       <AuroraBackdrop />
 
       <motion.div
-        className="mx-auto max-w-[1100px] pb-20"
+        className="mx-auto max-w-[1120px] pb-20"
         style={
           reducedMotion
             ? undefined
             : { y: heroContentVerticalOffset, opacity: heroContentOpacity }
         }
       >
-        <p className="fade-rise font-mono text-[0.65rem] tracking-[0.2em] text-slate uppercase [animation-delay:120ms]">
-          Guidr · desktop voice guide
-        </p>
-
-        <h1 className="mt-7 text-[clamp(2.75rem,10.5vw,9rem)] leading-[0.94] font-semibold tracking-[-0.045em] text-balance text-ink">
+        <h1 className="text-[clamp(2.6rem,7.5vw,7.5rem)] leading-[0.94] font-semibold tracking-[-0.045em] text-balance text-ink">
           <span className="line-mask">
-            <span style={{ animationDelay: "0ms" }}>Guidance,</span>
+            <span style={{ animationDelay: "0ms" }}>A voice guide that</span>
           </span>
           <span className="line-mask">
-            <span style={{ animationDelay: "90ms" }}>not</span>
+            <span style={{ animationDelay: "90ms" }}>teaches your people</span>
           </span>
           <span className="line-mask">
-            <span style={{ animationDelay: "180ms" }}>
-              documentation<span className="text-signal">.</span>
+            <span style={{ animationDelay: "180ms" }}>your software —</span>
+          </span>
+          <span className="line-mask">
+            <span style={{ animationDelay: "270ms" }}>
+              inside the software<span className="text-signal">.</span>
             </span>
           </span>
         </h1>
 
-        <p className="fade-rise mx-auto mt-10 max-w-2xl text-lg leading-[1.6] text-pretty text-slate sm:mt-12 sm:text-xl md:text-2xl [animation-delay:600ms]">
-          Guidr is a desktop voice guide, tasked by your company, that teaches
-          your people how to use your tech stack — inside the real software,
-          click by click, in their own time.
+        <p className="fade-rise mx-auto mt-10 max-w-3xl text-lg leading-[1.6] text-pretty text-slate sm:mt-12 sm:text-xl md:text-2xl [animation-delay:600ms]">
+          Rollouts, migrations, onboarding. Guidr sits on every desktop and
+          talks each employee through the real task, click by click — the moment
+          they ask.
         </p>
 
         <div className="fade-rise mt-14 sm:mt-16 [animation-delay:760ms]">

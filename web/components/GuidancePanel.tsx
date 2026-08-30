@@ -25,6 +25,7 @@ export function GuidancePanel({
   return (
     <div
       ref={panelReference}
+      data-guidance-panel="true"
       data-revealed={panelIsInView ? "true" : "false"}
       className={[
         "grain relative overflow-hidden rounded-3xl border border-mist bg-paper shadow-[0_24px_80px_-32px] shadow-ink/40",

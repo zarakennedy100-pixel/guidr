@@ -21,14 +21,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://guidr.app",
   ),
-  title: "Guidr — Guidance, not documentation.",
+  title: "Guidr",
   description:
-    "Guidr is a desktop voice guide, tasked by your company, that teaches your people how to use your tech stack — inside the real software, click by click, in their own time.",
+    "Rollouts, migrations, onboarding. Guidr sits on every desktop and talks each employee through the real task, click by click — the moment they ask.",
   icons: { icon: "/brand/guidr-icon.png" },
   openGraph: {
-    title: "Guidr — Guidance, not documentation.",
+    title: "Guidr",
     description:
-      "A desktop voice guide that teaches your people your tech stack inside the real software, click by click.",
+      "Rollouts, migrations, onboarding. Guidr sits on every desktop and talks each employee through the real task, click by click — the moment they ask.",
     images: ["/brand/guidr-logo-full.png"],
   },
 };

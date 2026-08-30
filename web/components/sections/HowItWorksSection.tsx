@@ -22,20 +22,17 @@ const guidanceSteps: GuidanceStep[] = [
   {
     number: "01",
     title: "Tell Guidr your stack",
-    description:
-      "Name the tools your team actually works in, and how your company expects them to be used.",
+    description: "What you run, what you're rolling out.",
   },
   {
     number: "02",
     title: "Guidr builds the guidance layer",
-    description:
-      "Your workflows become live, in-app guidance — not a folder of recordings nobody opens.",
+    description: "Your docs and workflows become live, spoken guidance.",
   },
   {
     number: "03",
     title: "Every employee gets a guide",
-    description:
-      "A desktop voice guide walks each person through their own work, click by click, when they ask.",
+    description: "On their desktop, from day one.",
   },
 ];
 
