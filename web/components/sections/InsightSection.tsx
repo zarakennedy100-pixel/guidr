@@ -4,7 +4,7 @@ import { WordRevealText } from "@/components/WordRevealText";
 
 export function InsightSection() {
   return (
-    <section className="bg-paper px-6 py-28 sm:px-10 sm:py-40 lg:py-52">
+    <section className="bg-paper px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
       <div className="mx-auto max-w-[46rem]">
         <Reveal>
           <SectionEyebrow label="The insight" />
@@ -27,7 +27,7 @@ export function InsightSection() {
         </Reveal>
 
         <Reveal delayInMilliseconds={160} className="relative">
-          <figure className="relative flex min-h-[80vh] flex-col justify-center py-20 sm:py-28">
+          <figure className="relative flex min-h-[55vh] flex-col justify-center py-16 sm:py-20">
             <span aria-hidden className="hairline-draw relative z-10 block h-px w-16 bg-signal" />
             <span aria-hidden className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/10 blur-[90px]" />
             <blockquote className="relative z-10 mt-10 text-[clamp(1.6rem,4.2vw,3rem)] leading-[1.18] font-semibold tracking-[-0.03em] text-balance text-ink">

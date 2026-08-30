@@ -39,7 +39,7 @@ export function WaitlistSection() {
       id="waitlist"
       data-surface="ink"
       onPointerMove={reducedMotion ? undefined : handlePointerMove}
-      className="grain relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-ink px-6 py-28 text-paper sm:px-10 sm:py-40"
+      className="grain relative flex min-h-[100svh] scroll-mt-28 flex-col justify-center overflow-hidden bg-ink px-6 pt-36 pb-16 text-paper sm:px-10 sm:py-40"
     >
       {!reducedMotion && (
         <motion.div
@@ -53,7 +53,7 @@ export function WaitlistSection() {
           }}
         />
       )}
-      <div className="mx-auto w-full max-w-[1400px]">
+      <div className="mx-auto grid w-full max-w-[1400px] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:items-center lg:gap-24">
         <Reveal>
           <h2 className="max-w-[16ch] text-[clamp(2.5rem,9vw,7.5rem)] leading-[0.96] font-semibold tracking-[-0.045em] text-balance text-paper">
             <span className="line-mask">
@@ -66,12 +66,15 @@ export function WaitlistSection() {
           </p>
         </Reveal>
 
-        <Reveal delayInMilliseconds={100}>
+        <Reveal
+          delayInMilliseconds={100}
+          className="rounded-3xl border border-signal/35 bg-signal/5 p-5 sm:p-10"
+        >
           <WaitlistForm />
         </Reveal>
       </div>
 
-      <footer className="mx-auto mt-28 flex w-full max-w-[1400px] items-center justify-between border-t border-mist/15 pt-8 sm:mt-40">
+      <footer className="mx-auto mt-12 flex w-full max-w-[1400px] items-center justify-between border-t border-mist/15 pt-8 sm:mt-28">
         <div className="flex items-center gap-2.5">
           <Image
             src="/brand/guidr-icon-dark.png"

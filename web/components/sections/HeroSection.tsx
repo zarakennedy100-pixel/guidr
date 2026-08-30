@@ -1,6 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { useRef } from "react";
 import { AuroraBackdrop } from "@/components/AuroraBackdrop";
 import { MagneticCta } from "@/components/MagneticCta";
@@ -23,12 +28,12 @@ export function HeroSection() {
     <section
       ref={heroSectionReference}
       id="top"
-      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-28 pb-24 text-center sm:px-10"
+      className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-28 pb-24 text-center sm:px-10"
     >
       <AuroraBackdrop />
 
       <motion.div
-        className="mx-auto max-w-[1100px]"
+        className="mx-auto max-w-[1100px] pb-20"
         style={
           reducedMotion
             ? undefined
@@ -68,7 +73,7 @@ export function HeroSection() {
         </div>
       </motion.div>
 
-      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 sm:bottom-10">
+      <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 sm:flex">
         <span className="font-mono text-[0.6rem] tracking-[0.2em] text-slate uppercase">
           Scroll
         </span>

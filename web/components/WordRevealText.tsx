@@ -35,7 +35,7 @@ function AnimatedWord({
 
   return (
     <motion.span className="inline-block" style={{ opacity: wordOpacity }}>
-      {word}{" "}
+      {word}
     </motion.span>
   );
 }
@@ -54,13 +54,17 @@ function AnimatedWordRevealText({
   return (
     <p ref={textReference} className={className}>
       {words.map((word, wordIndex) => (
-        <AnimatedWord
-          key={`${word}-${wordIndex}`}
-          word={word}
-          wordIndex={wordIndex}
-          wordCount={words.length}
-          scrollProgress={scrollYProgress}
-        />
+        <span key={`${word}-${wordIndex}`}>
+          <AnimatedWord
+            word={word}
+            wordIndex={wordIndex}
+            wordCount={words.length}
+            scrollProgress={scrollYProgress}
+          />
+          {wordIndex < words.length - 1 && (
+            <span className="whitespace-pre">{" "}</span>
+          )}
+        </span>
       ))}
     </p>
   );
