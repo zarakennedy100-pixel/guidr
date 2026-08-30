@@ -6,6 +6,8 @@ import { api } from "@/convex/_generated/api";
 
 const isConvexConfigured = Boolean(process.env.NEXT_PUBLIC_CONVEX_URL);
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 type SubmissionState = "idle" | "submitting" | "submitted" | "error";
 
 type WaitlistFormViewProps = {
@@ -21,11 +23,27 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
 
   async function handleSubmit(formEvent: FormEvent<HTMLFormElement>) {
     formEvent.preventDefault();
+
+    const trimmedEmail = email.trim();
+    const trimmedCompany = company.trim();
+
+    if (!EMAIL_PATTERN.test(trimmedEmail)) {
+      setSubmissionState("error");
+      setErrorMessage("Please enter a valid work email address.");
+      return;
+    }
+
+    if (trimmedCompany.length === 0) {
+      setSubmissionState("error");
+      setErrorMessage("Please enter your company name.");
+      return;
+    }
+
     setSubmissionState("submitting");
     setErrorMessage("");
 
     try {
-      await submitWaitlistSignup(email, company);
+      await submitWaitlistSignup(trimmedEmail, trimmedCompany);
       setSubmissionState("submitted");
       setEmail("");
       setCompany("");
