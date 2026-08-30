@@ -23,12 +23,12 @@ export const metadata: Metadata = {
   ),
   title: "Guidr",
   description:
-    "Rollouts, migrations, onboarding. Guidr sits on every desktop and talks each employee through the real task, click by click — the moment they ask.",
+    "Rollouts, migrations, onboarding. Guidr sits on every desktop and talks each employee through the real task, click by click.",
   icons: { icon: "/brand/guidr-icon.png" },
   openGraph: {
     title: "Guidr",
     description:
-      "Rollouts, migrations, onboarding. Guidr sits on every desktop and talks each employee through the real task, click by click — the moment they ask.",
+      "Rollouts, migrations, onboarding. Guidr sits on every desktop and talks each employee through the real task, click by click.",
     images: ["/brand/guidr-logo-full.png"],
   },
 };

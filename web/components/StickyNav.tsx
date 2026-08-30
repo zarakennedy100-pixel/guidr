@@ -9,38 +9,50 @@ export function StickyNav() {
   const [isOverDarkSurface, setIsOverDarkSurface] = useState(false);
 
   useEffect(() => {
+    const darkSurfaceSections = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-surface="ink"]'),
+    );
+
+    function updateDarkSurfaceNavigationState() {
+      const navigationClearance = 96;
+      const darkSurfaceIsUnderNavigation = darkSurfaceSections.some(
+        (darkSurfaceSection) => {
+          const sectionBounds = darkSurfaceSection.getBoundingClientRect();
+          return sectionBounds.top <= navigationClearance && sectionBounds.bottom > 0;
+        },
+      );
+
+      setIsOverDarkSurface(darkSurfaceIsUnderNavigation);
+    }
+
     function handleWindowScroll() {
       setHasScrolledPastHeroTop(window.scrollY > 24);
+      updateDarkSurfaceNavigationState();
     }
 
     handleWindowScroll();
     window.addEventListener("scroll", handleWindowScroll, { passive: true });
+    window.addEventListener("resize", updateDarkSurfaceNavigationState);
 
     const darkSurfaceObserver = new IntersectionObserver(
-      (observerEntries) => {
-        const darkSurfaceIsUnderNavigation = observerEntries.some(
-          (observerEntry) => observerEntry.isIntersecting,
-        );
-        setIsOverDarkSurface(darkSurfaceIsUnderNavigation);
-      },
-      { rootMargin: "-1px 0px -85% 0px", threshold: 0 },
-    );
-    const darkSurfaceSections = document.querySelectorAll(
-      '[data-surface="ink"]',
+      updateDarkSurfaceNavigationState,
+      { rootMargin: "-1px 0px -70% 0px", threshold: 0.01 },
     );
     darkSurfaceSections.forEach((darkSurfaceSection) =>
       darkSurfaceObserver.observe(darkSurfaceSection),
     );
+    updateDarkSurfaceNavigationState();
 
     return () => {
       window.removeEventListener("scroll", handleWindowScroll);
+      window.removeEventListener("resize", updateDarkSurfaceNavigationState);
       darkSurfaceObserver.disconnect();
     };
   }, []);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b ${
         isOverDarkSurface
           ? "border-mist/15 bg-ink/70 text-paper backdrop-blur-xl"
           : hasScrolledPastHeroTop

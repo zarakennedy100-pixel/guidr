@@ -60,8 +60,8 @@ export function WaitlistSection() {
             </span>
           </h2>
           <p className="mt-8 max-w-xl text-lg leading-[1.6] text-pretty text-mist/70 sm:mt-10 sm:text-xl">
-            Tell us where your people get stuck. We&apos;ll show you Guidr
-            guiding a real task in the tools they already use.
+            Tell us where your people get stuck. We’ll show you Guidr in the
+            tools they already use.
           </p>
         </Reveal>
 

@@ -19,9 +19,8 @@ export function ProblemSection() {
 
         <Reveal delayInMilliseconds={100} className="mt-14 max-w-4xl sm:mt-20">
           <p className="text-[clamp(1.35rem,2.8vw,2.5rem)] leading-[1.25] tracking-[-0.025em] text-pretty text-mist/80">
-            Training sessions, recordings, PDFs — all forgotten by the time the
-            real work starts. People learn software when they&apos;re doing the
-            task, not weeks before. That&apos;s why{" "}
+            Training sessions, recordings, PDFs. All forgotten by the time the
+            real work starts. That’s why{" "}
             <span className="whitespace-nowrap font-semibold text-signal">
               70%
             </span>{" "}

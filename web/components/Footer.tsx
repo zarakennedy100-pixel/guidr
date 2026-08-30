@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="bg-ink px-6 pb-8 text-paper sm:px-10">
+    <footer data-surface="ink" className="bg-ink px-6 pb-8 text-paper sm:px-10">
       <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-6 border-t border-mist/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <div className="flex items-center gap-2.5">

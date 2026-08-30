@@ -12,7 +12,7 @@ type RevealProps = {
 
 /**
  * Fades and slides its children into place the first time they scroll into
- * view. The motion is intentionally restrained — a single settle, no bounce.
+ * view. The motion is intentionally restrained - a single settle, no bounce.
  */
 export function Reveal({
   children,

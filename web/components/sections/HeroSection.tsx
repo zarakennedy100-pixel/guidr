@@ -48,19 +48,18 @@ export function HeroSection() {
             <span style={{ animationDelay: "90ms" }}>teaches your people</span>
           </span>
           <span className="line-mask">
-            <span style={{ animationDelay: "180ms" }}>your software —</span>
+            <span style={{ animationDelay: "180ms" }}>your software.</span>
           </span>
           <span className="line-mask">
             <span style={{ animationDelay: "270ms" }}>
-              inside the software<span className="text-signal">.</span>
+              Inside the software<span className="text-signal">.</span>
             </span>
           </span>
         </h1>
 
         <p className="fade-rise mx-auto mt-10 max-w-3xl text-lg leading-[1.6] text-pretty text-slate sm:mt-12 sm:text-xl md:text-2xl [animation-delay:600ms]">
           Rollouts, migrations, onboarding. Guidr sits on every desktop and
-          talks each employee through the real task, click by click — the moment
-          they ask.
+          talks each employee through the real task, click by click.
         </p>
 
         <div className="fade-rise mt-14 sm:mt-16 [animation-delay:760ms]">

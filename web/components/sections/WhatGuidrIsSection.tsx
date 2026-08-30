@@ -11,16 +11,16 @@ export function WhatGuidrIsSection() {
 
   return (
     <section className="bg-paper px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
-      <div className="mx-auto grid max-w-[1200px] gap-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-24">
+      <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-16">
         <Reveal>
           <SectionEyebrow label="What Guidr is" />
-          <h2 className="mt-8 max-w-3xl text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-ink">
+          <h2 className="mt-8 max-w-4xl text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-ink">
             So we built the colleague who shows you how.
           </h2>
           <p className="mt-10 max-w-xl text-lg leading-[1.65] text-pretty text-slate sm:text-xl">
             Guidr knows your stack and your workflows. It answers out loud, one
-            step at a time, while the employee does the real task in the real
-            software. Never impatient. Always there.
+            step at a time, while the employee does the real task. Never
+            impatient. Always there.
           </p>
         </Reveal>
 
@@ -59,8 +59,7 @@ export function WhatGuidrIsSection() {
               </div>
             </div>
             <blockquote className="mt-8 max-w-2xl text-[clamp(1.65rem,3.8vw,3.25rem)] leading-[1.12] font-semibold tracking-[-0.035em] text-pretty text-ink">
-              &quot;I&apos;ve just been put on Workfront — how do I set up a job
-              code?&quot;
+              “I’ve just been put on Workfront. How do I set up a job code?”
             </blockquote>
           </div>
           <span

@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 
 const earlyPartnerCards = [
-  "Born from a 10,000-person Workfront migration at a global agency network — a month of tutorials, daily lunch sessions, and the same questions every week.",
+  "Born from a 10,000-person Workfront migration at a global agency network. A month of tutorials, daily lunch sessions, and the same questions every week.",
   "Piloting now with enterprise teams mid-migration.",
 ];
 

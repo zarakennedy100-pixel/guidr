@@ -14,11 +14,11 @@ const enterpriseUseCases: EnterpriseUseCase[] = [
   {
     leadIn: "Make migrations stick.",
     description:
-      "People do their real job in the new tool — so they don't drift back to the old one.",
+      "People do their real job in the new tool, so they don’t drift back to the old one.",
   },
   {
     leadIn: "Onboard new starters.",
-    description: "Day one comes with someone to ask. Every tool, every time.",
+    description: "Day one comes with someone to ask.",
   },
 ];
 

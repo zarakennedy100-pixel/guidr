@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Guidr brand tokens — see public/brand/brand-tokens.md. Do not introduce new colors. */
+/* Guidr brand tokens - see public/brand/brand-tokens.md. Do not introduce new colors. */
 :root {
   --ink: #091d3b;
   --signal: #01c5b7;
@@ -93,7 +93,7 @@ body {
   animation: fade-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Slow drifting colour field behind the hero — the only place brand colour is
+/* Slow drifting colour field behind the hero - the only place brand colour is
    allowed to bloom rather than accent. */
 @keyframes aurora-drift-a {
   0%,

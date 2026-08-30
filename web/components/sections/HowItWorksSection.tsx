@@ -2,12 +2,11 @@
 
 import {
   motion,
-  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GuidancePanel } from "@/components/GuidancePanel";
 import { Reveal } from "@/components/Reveal";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
@@ -22,7 +21,7 @@ const guidanceSteps: GuidanceStep[] = [
   {
     number: "01",
     title: "Tell Guidr your stack",
-    description: "What you run, what you're rolling out.",
+    description: "What you run, what you’re rolling out.",
   },
   {
     number: "02",
@@ -38,6 +37,7 @@ const guidanceSteps: GuidanceStep[] = [
 
 export function HowItWorksSection() {
   const howItWorksSectionReference = useRef<HTMLElement>(null);
+  const guidanceStepReferences = useRef<(HTMLLIElement | null)[]>([]);
   const reducedMotion = useReducedMotion();
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const { scrollYProgress } = useScroll({
@@ -46,11 +46,45 @@ export function HowItWorksSection() {
   });
   const progressRailScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
-  useMotionValueEvent(scrollYProgress, "change", (sectionScrollProgress) => {
-    if (!reducedMotion) {
-      setActiveStepIndex(Math.min(2, Math.floor(sectionScrollProgress * 3)));
+  useEffect(() => {
+    function updateActiveStepIndex() {
+      const viewportCenterPosition = window.innerHeight / 2;
+      let nearestStepIndex = 0;
+      let nearestStepDistance = Number.POSITIVE_INFINITY;
+
+      guidanceStepReferences.current.forEach(
+        (guidanceStepReference, guidanceStepIndex) => {
+          if (!guidanceStepReference) {
+            return;
+          }
+
+          const guidanceStepBounds =
+            guidanceStepReference.getBoundingClientRect();
+          const guidanceStepCenterPosition =
+            guidanceStepBounds.top + guidanceStepBounds.height / 2;
+          const guidanceStepDistance = Math.abs(
+            guidanceStepCenterPosition - viewportCenterPosition,
+          );
+
+          if (guidanceStepDistance < nearestStepDistance) {
+            nearestStepDistance = guidanceStepDistance;
+            nearestStepIndex = guidanceStepIndex;
+          }
+        },
+      );
+
+      setActiveStepIndex(nearestStepIndex);
     }
-  });
+
+    updateActiveStepIndex();
+    window.addEventListener("scroll", updateActiveStepIndex, { passive: true });
+    window.addEventListener("resize", updateActiveStepIndex);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveStepIndex);
+      window.removeEventListener("resize", updateActiveStepIndex);
+    };
+  }, []);
 
   return (
     <section
@@ -90,9 +124,13 @@ export function HowItWorksSection() {
           </aside>
 
           <ol className="mt-12 lg:col-start-2 lg:row-start-1 lg:mt-0">
-          {guidanceSteps.map((guidanceStep) => (
+          {guidanceSteps.map((guidanceStep, guidanceStepIndex) => (
             <motion.li
               key={guidanceStep.number}
+              ref={(guidanceStepElement) => {
+                guidanceStepReferences.current[guidanceStepIndex] =
+                  guidanceStepElement;
+              }}
               initial={reducedMotion ? false : { opacity: 0.4, scale: 0.97 }}
               whileInView={reducedMotion ? undefined : { opacity: 1, scale: 1 }}
               viewport={{ amount: 0.55, once: false }}
