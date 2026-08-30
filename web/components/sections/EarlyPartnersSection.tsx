@@ -19,7 +19,7 @@ function EarlyPartnerCard({
   cardIndex: number;
 }) {
   return (
-    <CursorAwareSurface className="w-[min(34rem,calc(100vw-3rem))] shrink-0 rounded-3xl border border-mist/20 bg-paper p-6 text-ink sm:p-8 lg:w-[min(42rem,calc(50vw-4rem))] lg:p-10">
+    <CursorAwareSurface className="w-[min(34rem,calc(100vw-3rem))] shrink-0 rounded-[24px] border border-mist/15 bg-paper/[0.03] p-6 text-paper sm:p-8 lg:w-[min(42rem,calc(50vw-4rem))] lg:p-10">
       <article>
       <blockquote className="text-[clamp(1.35rem,2.4vw,2.2rem)] leading-[1.25] font-medium tracking-[-0.025em] text-pretty">
         {cardText}
@@ -27,7 +27,7 @@ function EarlyPartnerCard({
       {cardIndex === 1 && (
         <a
           href="#waitlist"
-          className="mt-8 inline-flex items-center font-mono text-xs tracking-[0.16em] text-slate uppercase underline decoration-signal decoration-2 underline-offset-8 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+          className="mt-8 inline-flex items-center font-mono text-xs tracking-[0.16em] text-paper/60 uppercase underline decoration-signal decoration-2 underline-offset-8 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
         >
           Become a design partner →
         </a>
@@ -43,9 +43,9 @@ export function EarlyPartnersSection() {
   return (
     <section
       data-surface="ink"
-      className="overflow-hidden bg-ink px-6 py-24 text-paper sm:px-10 sm:py-32 lg:py-40"
+      className="overflow-hidden bg-void px-6 py-24 text-paper sm:px-10 sm:py-32 lg:py-40"
     >
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-[1200px]">
         <ScrollDepth>
           <Reveal>
           <SectionEyebrow label="Early partners" tone="onInk" />
@@ -58,7 +58,7 @@ export function EarlyPartnersSection() {
 
       <div className="partner-marquee mt-16 overflow-hidden sm:mt-20">
         {reducedMotion ? (
-          <div className="mx-auto grid max-w-[1400px] gap-4 sm:grid-cols-2">
+          <div className="mx-auto grid max-w-[1200px] gap-4 sm:grid-cols-2">
             {earlyPartnerCards.map((cardText, cardIndex) => (
               <EarlyPartnerCard
                 key={cardText}

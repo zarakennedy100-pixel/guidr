@@ -7,6 +7,7 @@
   --paper: #f3f6fa;
   --mist: #e1e7f0;
   --slate: #4b5d7a;
+  --void: color-mix(in srgb, var(--ink) 82%, black);
 }
 
 @theme inline {
@@ -15,18 +16,19 @@
   --color-paper: var(--paper);
   --color-mist: var(--mist);
   --color-slate: var(--slate);
+  --color-void: var(--void);
   --font-sans: var(--font-ibm-plex-sans);
   --font-mono: var(--font-ibm-plex-mono);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--paper);
+  background-color: var(--void);
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: var(--void);
+  color: var(--paper);
   font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -189,6 +191,10 @@ body {
 
 .partner-marquee:hover .partner-marquee-track {
   animation-play-state: paused;
+}
+
+.dark-prose {
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

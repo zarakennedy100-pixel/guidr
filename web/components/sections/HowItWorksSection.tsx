@@ -8,6 +8,7 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { GuidancePanel } from "@/components/GuidancePanel";
+import { BentoCard } from "@/components/BentoCard";
 import { Reveal } from "@/components/Reveal";
 import { ScrollDepth } from "@/components/ScrollDepth";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
@@ -90,17 +91,18 @@ export function HowItWorksSection() {
   return (
     <section
       ref={howItWorksSectionReference}
-      className="border-t border-mist bg-paper px-6 py-20 sm:px-10 sm:py-28 lg:pt-20 lg:pb-32"
+      data-surface="ink"
+      className="border-t border-mist/15 bg-void px-6 py-20 text-paper sm:px-10 sm:py-28 lg:pt-20 lg:pb-32"
     >
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <SectionEyebrow label="How it works" />
         </Reveal>
 
-        <div className="mt-12 lg:grid lg:grid-cols-[8rem_1fr] lg:gap-12 xl:grid-cols-[9rem_1fr] xl:gap-16">
+        <div className="mt-12 lg:grid lg:grid-cols-[5rem_1fr] lg:gap-8 xl:grid-cols-[6rem_1fr] xl:gap-10">
           <aside className="sticky top-1/3 hidden h-fit lg:block">
             <div className="flex gap-6">
-              <div className="relative h-48 w-px bg-mist">
+              <div className="relative h-48 w-px bg-mist/20">
                 <motion.span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 block h-full origin-top bg-signal"
@@ -113,8 +115,8 @@ export function HowItWorksSection() {
                     key={guidanceStep.number}
                     className={`font-mono tracking-[0.2em] transition-[color,font-size] duration-500 ${
                       guidanceStepIndex === activeStepIndex
-                        ? "text-3xl font-semibold text-signal"
-                        : "text-sm text-slate/45"
+                        ? "text-3xl font-medium text-signal"
+                        : "text-sm text-paper/30"
                     }`}
                   >
                     {guidanceStep.number}
@@ -136,26 +138,28 @@ export function HowItWorksSection() {
               whileInView={reducedMotion ? undefined : { opacity: 1, scale: 1 }}
               viewport={{ amount: 0.55, once: false }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 gap-8 border-t border-mist py-16 sm:py-24 lg:min-h-[52vh] lg:grid-cols-[minmax(0,1fr)_18rem] lg:content-center lg:gap-14 lg:py-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-20"
+              className="grid grid-cols-1 gap-8 border-t border-mist/15 py-16 sm:py-24 lg:min-h-[52vh] lg:grid-cols-[minmax(0,1fr)_18rem] lg:content-center lg:gap-14 lg:py-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-20"
             >
-              <span className="font-mono text-sm tracking-[0.2em] text-slate/60 lg:hidden">
+              <span className="font-mono text-sm tracking-[0.2em] text-paper/45 lg:hidden">
                 {guidanceStep.number}
               </span>
               <ScrollDepth className="min-w-0">
                 <div>
-                  <h3 className="text-[clamp(1.9rem,5vw,4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance text-ink">
+                  <h3 className="text-[clamp(1.9rem,5vw,3rem)] leading-[1.2] font-normal tracking-[-0.02em] text-balance text-paper">
                     {guidanceStep.title}
                   </h3>
-                  <p className="mt-6 max-w-xl text-base leading-[1.65] text-pretty text-slate sm:mt-8 lg:mt-10 lg:text-lg">
+                  <p className="mt-6 max-w-xl text-base leading-[1.65] text-pretty text-paper/72 sm:mt-8 lg:mt-10 lg:text-lg">
                     {guidanceStep.description}
                   </p>
                 </div>
               </ScrollDepth>
               <ScrollDepth distance={12} className="min-w-0">
-                <GuidancePanel
+                <BentoCard className="border-signal/15 p-2">
+                  <GuidancePanel
                   stepNumber={guidanceStep.number}
-                  className="min-h-52 p-4 sm:min-h-56 sm:p-5 lg:min-h-64 lg:p-5 xl:min-h-72 xl:p-7"
-                />
+                    className="min-h-52 border-mist/15 bg-ink p-4 shadow-none sm:min-h-56 sm:p-5 lg:min-h-64 lg:p-5 xl:min-h-72 xl:p-7"
+                  />
+                </BentoCard>
               </ScrollDepth>
             </motion.li>
           ))}

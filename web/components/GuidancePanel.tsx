@@ -28,15 +28,15 @@ export function GuidancePanel({
       data-guidance-panel="true"
       data-revealed={panelIsInView ? "true" : "false"}
       className={[
-        "grain relative overflow-hidden rounded-3xl border border-mist bg-paper shadow-[0_24px_80px_-32px] shadow-ink/40",
+        "grain relative overflow-hidden rounded-3xl border border-mist/15 bg-ink shadow-[0_24px_80px_-32px] shadow-ink/40",
         className ?? "min-h-64 p-5 sm:min-h-72 sm:p-7",
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <div className="flex items-center justify-between border-b border-mist pb-3 lg:pb-4">
-        <span className="h-2.5 w-20 rounded-full bg-ink" />
-        <span className="h-2.5 w-8 rounded-full bg-mist" />
+      <div className="flex items-center justify-between border-b border-mist/15 pb-3 lg:pb-4">
+        <span className="h-2.5 w-20 rounded-full bg-paper/80" />
+        <span className="h-2.5 w-8 rounded-full bg-mist/25" />
       </div>
 
       <div className="relative mt-5 space-y-4 lg:mt-7 lg:space-y-5">
@@ -46,7 +46,7 @@ export function GuidancePanel({
               <motion.span
                 key={chipIndex}
                 aria-hidden="true"
-                className="h-8 rounded-full border border-mist bg-mist/60"
+                className="h-8 rounded-full border border-mist/15 bg-paper/[0.06]"
                 style={{ width: `${3.5 + chipIndex * 1.25}rem` }}
                 initial={reducedMotion ? false : { opacity: 0, width: 0 }}
                 animate={
@@ -69,12 +69,12 @@ export function GuidancePanel({
             <div key={skeletonRowIndex} className="space-y-1.5 lg:space-y-2">
               <span
                 aria-hidden="true"
-                className={`block h-2 rounded-full bg-mist ${skeletonRowWidth}`}
+                className={`block h-2 rounded-full bg-mist/20 ${skeletonRowWidth}`}
               />
               <span
                 aria-hidden="true"
                 className={`hairline-draw block h-1.5 rounded-full ${
-                  stepIndex === 1 ? "bg-signal/35" : "bg-mist/70"
+                    stepIndex === 1 ? "bg-signal/45" : "bg-mist/25"
                 }`}
               />
             </div>

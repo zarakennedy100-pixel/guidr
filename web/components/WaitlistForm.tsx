@@ -61,7 +61,7 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
         <p className="font-mono text-xs tracking-[0.2em] text-signal uppercase">
           You&rsquo;re on the list
         </p>
-        <p className="mt-4 max-w-xl text-lg text-mist/80 sm:text-xl">
+        <p className="mt-4 max-w-xl text-lg text-paper/72 sm:text-xl">
           We&rsquo;ll be in touch when Guidr is ready for your stack.
         </p>
       </div>
@@ -76,7 +76,7 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
     >
       <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
         <label className="group flex-1">
-          <span className="font-mono text-[0.65rem] tracking-[0.2em] text-mist/50 uppercase">
+          <span className="font-mono text-[0.65rem] tracking-[0.2em] text-paper/65 uppercase">
             Work email
           </span>
           <CursorAwareSurface className="mt-3">
@@ -88,14 +88,14 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
               onChange={(changeEvent) => setEmail(changeEvent.target.value)}
               placeholder="you@company.com"
               autoComplete="email"
-              className="w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-mist/30 sm:text-xl"
+              className="w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-paper/40 sm:text-xl"
             />
             <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-500 group-focus-within:scale-x-100" />
             </span>
           </CursorAwareSurface>
         </label>
         <label className="group flex-1">
-          <span className="font-mono text-[0.65rem] tracking-[0.2em] text-mist/50 uppercase">
+          <span className="font-mono text-[0.65rem] tracking-[0.2em] text-paper/65 uppercase">
             Company
           </span>
           <CursorAwareSurface className="mt-3">
@@ -107,7 +107,7 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
               onChange={(changeEvent) => setCompany(changeEvent.target.value)}
               placeholder="Acme Inc."
               autoComplete="organization"
-              className="w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-mist/30 sm:text-xl"
+              className="w-full border-b border-mist/25 bg-transparent pb-3 text-lg text-paper transition-colors duration-300 outline-none placeholder:text-paper/40 sm:text-xl"
             />
             <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-500 group-focus-within:scale-x-100" />
             </span>
@@ -127,7 +127,7 @@ function WaitlistFormView({ submitWaitlistSignup }: WaitlistFormViewProps) {
       </div>
 
       {submissionState === "error" && (
-        <p role="alert" className="mt-6 text-sm text-mist/70">
+        <p role="alert" className="mt-6 text-sm text-paper/72">
           {errorMessage}
         </p>
       )}

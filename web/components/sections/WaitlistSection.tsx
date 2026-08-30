@@ -7,6 +7,8 @@ import {
   useSpring,
 } from "framer-motion";
 import { type PointerEvent } from "react";
+import { BentoCard } from "@/components/BentoCard";
+import { GradientArtwork } from "@/components/GradientArtwork";
 import { Reveal } from "@/components/Reveal";
 import { ScrollDepth } from "@/components/ScrollDepth";
 import { WaitlistForm } from "@/components/WaitlistForm";
@@ -39,7 +41,7 @@ export function WaitlistSection() {
       id="waitlist"
       data-surface="ink"
       onPointerMove={reducedMotion ? undefined : handlePointerMove}
-      className="grain relative flex min-h-[100svh] scroll-mt-28 flex-col justify-center overflow-hidden bg-ink px-6 pt-36 pb-16 text-paper sm:px-10 sm:py-40"
+      className="grain relative flex min-h-[100svh] scroll-mt-28 flex-col justify-center overflow-hidden bg-void px-6 pt-36 pb-16 text-paper sm:px-10 sm:py-40"
     >
       {!reducedMotion && (
         <motion.div
@@ -53,34 +55,33 @@ export function WaitlistSection() {
           }}
         />
       )}
-      <div className="mx-auto grid w-full max-w-[1400px] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:items-center lg:gap-24">
+      <GradientArtwork className="z-0" />
+      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center text-center">
         <ScrollDepth>
           <Reveal>
-            <h2 className="max-w-[16ch] text-[clamp(2.5rem,9vw,7.5rem)] leading-[0.96] font-semibold tracking-[-0.045em] text-balance text-paper">
+            <h2 className="max-w-[16ch] text-[clamp(2.5rem,7vw,4.9rem)] leading-[1.2] font-normal tracking-[-0.02em] text-balance text-paper">
               <span className="line-mask">
                 <span>See Guidr on your software.</span>
               </span>
             </h2>
-            <p className="mt-8 max-w-xl text-lg leading-[1.6] text-pretty text-mist/70 sm:mt-10 sm:text-xl">
+            <p className="mx-auto mt-8 max-w-xl text-lg leading-[1.6] text-pretty text-paper/72 sm:mt-10 sm:text-xl">
               Tell us where your people get stuck. We’ll show you Guidr in the
               tools they already use.
             </p>
           </Reveal>
         </ScrollDepth>
 
-        <ScrollDepth distance={12}>
-          <Reveal
-            delayInMilliseconds={100}
-            className="rounded-3xl border border-signal/35 bg-signal/5 p-5 sm:p-10"
-          >
-            <p className="font-mono text-[0.65rem] tracking-[0.2em] text-signal uppercase">
-              Waitlist access
-            </p>
-            <WaitlistForm />
+        <ScrollDepth distance={12} className="mt-12 w-full max-w-[520px] sm:mt-16">
+          <Reveal delayInMilliseconds={100}>
+            <BentoCard className="p-5 text-left sm:p-8">
+              <p className="font-mono text-[0.65rem] tracking-[0.2em] text-signal uppercase">
+                Waitlist access
+              </p>
+              <WaitlistForm />
+            </BentoCard>
           </Reveal>
         </ScrollDepth>
       </div>
-
     </section>
   );
 }
