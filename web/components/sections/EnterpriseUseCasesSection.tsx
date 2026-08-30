@@ -36,32 +36,9 @@ export function EnterpriseUseCasesSection() {
 
         <QuadrantGrid
           className="mt-12"
-          items={enterpriseUseCases.map((enterpriseUseCase, enterpriseUseCaseIndex) => ({
+          items={enterpriseUseCases.map((enterpriseUseCase) => ({
             title: enterpriseUseCase.leadIn,
             description: enterpriseUseCase.description,
-            icon: (
-              <svg
-                aria-hidden="true"
-                fill="none"
-                height="16"
-                viewBox="0 0 16 16"
-                width="16"
-              >
-                <path
-                  d={
-                    enterpriseUseCaseIndex === 0
-                      ? "M3 8h10M8 3v10"
-                      : enterpriseUseCaseIndex === 1
-                        ? "M3 5h10M3 8h7M3 11h4"
-                        : "M4 3v10M4 8h8M12 8v5"
-                  }
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.25"
-                />
-              </svg>
-            ),
           }))}
         />
       </div>

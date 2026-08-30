@@ -49,7 +49,7 @@ export function EarlyPartnersSection() {
         <ScrollDepth>
           <Reveal>
           <SectionEyebrow label="Early partners" tone="onInk" />
-          <h2 className="mt-8 max-w-4xl text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-paper">
+          <h2 className="mt-8 max-w-4xl text-[clamp(2rem,3.4vw,3rem)] leading-[1.2] font-normal tracking-[-0.02em] text-balance text-paper">
             Built with teams in the middle of real rollouts.
           </h2>
           </Reveal>

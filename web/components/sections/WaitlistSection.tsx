@@ -55,7 +55,7 @@ export function WaitlistSection() {
           }}
         />
       )}
-      <GradientArtwork className="z-0" />
+      <GradientArtwork className="z-0" variant="closing" />
       <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center text-center">
         <ScrollDepth>
           <Reveal>
